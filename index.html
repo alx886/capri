@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capri Aesthetics | Skincare &amp; Wellbeing</title>
+  <!-- Load Tailwind CSS for responsive layout and styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Cormorant Garamond (editorial serif) and Inter (clean UI sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    // Configure custom design tokens for Capri Aesthetics (Neutral Blush Pink, Obsidian Charcoal & Alabaster)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF7F5',
+            blush: {
+              50: '#FDF8F7',
+              100: '#F7ECEA',
+              200: '#ECD6D2',
+              300: '#DFB9B3',
+              400: '#C8958E'
+            },
+            obsidian: {
+              900: '#161515',
+              800: '#242222',
+              600: '#575252',
+              400: '#8A8383'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth editorial transitions and custom scrollbar for inner drawer/modal panels */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF7F5;
+      color: #161515;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .panel-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .panel-scroll::-webkit-scrollbar-track {
+      background: #F7ECEA;
+    }
+    .panel-scroll::-webkit-scrollbar-thumb {
+      background: #DFB9B3;
+      border-radius: 9999px;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-obsidian-900 antialiased selection:bg-blush-200 selection:text-obsidian-900">
+  <!--
+    ARCHITECTURAL NOTE:
+    - Desktop default view locks cleanly to a single non-scrolling viewport (lg:h-screen lg:overflow-hidden)
+      with the brand wordmark/logo centered at the top, navigation dropdown on the top-left,
+      and centered "Book an Appointment" + "Explore Services" actions over a serene editorial skincare stage.
+    - Selecting any tab or dropdown item opens a refined full-screen editorial view with a single click back to
+      the non-scrolling Home canvas, keeping the homepage itself scroll-free while giving clients complete access
+      to About Us (Our Story, Meet the Owner, Contact Us), Treatments, Promotions, Before & After,
+      Pre- & Post-Treatment Care, Booking & Deposit Policy, and Shop (Glymed Canada).
+  -->
+
+  <div id="app" class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col justify-between relative bg-alabaster">
+    <!-- Subtle ambient botanical gradient glow -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_35%,rgba(236,214,210,0.55),transparent_58%),radial-gradient(circle_at_22%_80%,rgba(223,185,179,0.25),transparent_48%)]"
+    ></div>
+
+    <!-- TOP HEADER BAR: Left Navigation Dropdown + Centered Logo -->
+    <header class="relative z-30 w-full px-4 sm:px-8 pt-5 pb-3 flex items-center justify-between">
+      <!-- Left Hand Side Navigation Dropdown Trigger -->
+      <div class="relative flex-1 flex items-center">
+        <button
+          id="menuToggleBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navDropdownMenu"
+          aria-label="Open navigation menu"
+          class="group inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-white/85 hover:bg-blush-100 border border-blush-200 text-obsidian-900 shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blush-400"
+        >
+          <span class="flex flex-col justify-center items-start gap-1 w-4" aria-hidden="true">
+            <span class="block h-[1.5px] w-4 bg-obsidian-900 transition-transform duration-200 group-hover:w-3"></span>
+            <span class="block h-[1.5px] w-3 bg-obsidian-900 transition-all duration-200 group-hover:w-4"></span>
+          </span>
+          <span class="text-xs uppercase tracking-[0.2em] font-medium">Menu</span>
+        </button>
+
+        <!-- Dropdown Menu Panel on Left Hand Side -->
+        <nav
+          id="navDropdownMenu"
+          aria-label="Primary Navigation"
+          class="hidden absolute left-0 top-full mt-3 w-72 sm:w-80 rounded-2xl bg-white border border-blush-200 shadow-xl py-3 z-50 text-sm"
+        >
+          <!-- About Us Expandable Submenu -->
+          <div class="border-b border-blush-100 pb-2 mb-2">
+            <button
+              id="aboutSubmenuBtn"
+              type="button"
+              aria-expanded="true"
+              aria-controls="aboutSubmenuList"
+              class="w-full px-5 py-2.5 flex items-center justify-between text-left font-medium text-obsidian-900 hover:bg-blush-50 transition-colors"
+            >
+              <span class="tracking-wide">About Us</span>
+              <svg
+                id="aboutChevron"
+                class="w-4 h-4 text-obsidian-600 transition-transform duration-200 rotate-180"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <ul id="aboutSubmenuList" class="mt-1 space-y-0.5 bg-blush-50/70 py-1.5">
+              <li>
+                <button
+                  type="button"
+                  data-nav-target="our-story"
+                  class="nav-item w-full pl-9 pr-5 py-2 text-left text-obsidian-800 hover:text-obsidian-900 hover:bg-blush-100/80 transition-colors flex items-center justify-between"
+                >
+                  <span>Our Story</span>
+                  <span class="text-[11px] uppercase tracking-wider text-blush-400">Vision</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-nav-target="meet-owner"
+                  class="nav-item w-full pl-9 pr-5 py-2 text-left text-obsidian-800 hover:text-obsidian-900 hover:bg-blush-100/80 transition-colors flex items-center justify-between"
+                >
+                  <span>Meet the Owner</span>
+                  <span class="text-[11px] uppercase tracking-wider text-blush-400">Silvana</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-nav-target="contact-us"
+                  class="nav-item w-full pl-9 pr-5 py-2 text-left text-obsidian-800 hover:text-obsidian-900 hover:bg-blush-100/80 transition-colors flex items-center justify-between"
+                >
+                  <span>Contact Us</span>
+                  <span class="text-[11px] uppercase tracking-wider text-blush-400">Visit</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Remaining Top-Level Tabs -->
+          <ul class="space-y-0.5 px-2">
+            <li>
+              <button
+                type="button"
+                data-nav-target="treatments"
+                class="nav-item w-full px-3 py-2.5 rounded-xl text-left text-obsidian-900 hover:bg-blush-50 transition-colors font-normal"
+              >
+                Treatments
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-nav-target="promotions"
+                class="nav-item w-full px-3 py-2.5 rounded-xl text-left text-obsidian-900 hover:bg-blush-50 transition-colors font-normal"
+              >
+                Promotions
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-nav-target="before-after"
+                class="nav-item w-full px-3 py-2.5 rounded-xl text-left text-obsidian-900 hover:bg-blush-50 transition-colors font-normal"
+              >
+                Before &amp; After
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-nav-target="pre-post-care"
+                class="nav-item w-full px-3 py-2.5 rounded-xl text-left text-obsidian-900 hover:bg-blush-50 transition-colors font-normal"
+              >
+                Pre- &amp; Post-Treatment Care
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-nav-target="booking-policy"
+                class="nav-item w-full px-3 py-2.5 rounded-xl text-left text-obsidian-900 hover:bg-blush-50 transition-colors font-normal"
+              >
+                Booking &amp; Deposit Policy
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-nav-target="shop"
+                class="nav-item w-full px-3 py-2.5 rounded-xl text-left text-obsidian-900 hover:bg-blush-50 transition-colors font-normal flex items-center justify-between"
+              >
+                <span>Shop</span>
+                <span class="text-[10px] uppercase tracking-[0.16em] px-2 py-0.5 rounded-full bg-blush-100 text-obsidian-800">
+                  Glymed
+                </span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Centered Brand Logo -->
+      <div class="flex-1 flex justify-center">
+        <button
+          id="brandLogoBtn"
+          type="button"
+          class="text-center group focus:outline-none rounded-lg px-2 py-1"
+          aria-label="Capri Aesthetics Home"
+        >
+          <span class="block font-editorial text-2xl sm:text-3xl tracking-[0.22em] uppercase text-obsidian-900 font-medium">
+            Capri
+          </span>
+          <span class="block text-[10px] sm:text-[11px] tracking-[0.38em] uppercase text-obsidian-600 -mt-0.5">
+            Aesthetics
+          </span>
+        </button>
+      </div>
+
+      <!-- Right Side Quick Action Pill (Keeps header balanced while preserving clean layout) -->
+      <div class="flex-1 flex justify-end items-center">
+        <a
+          id="headerSquareLink"
+          href="https://squareup.com/appointments"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-obsidian-800 hover:text-obsidian-900 border-b border-obsidian-900/30 hover:border-obsidian-900 pb-1 transition-colors"
+        >
+          <span>Square Booking</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- MAIN HOMEPAGE STAGE (Single-screen non-scrolling editorial composition) -->
+    <main id="homeStage" class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-center">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <!-- Left / Center Editorial Statement & Primary Booking/Service Buttons -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-5 animate-fade-up">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-obsidian-600 font-medium">
+            Skin Longevity &bull; Restorative Wellbeing
+          </p>
+          <h1 class="font-editorial text-4xl sm:text-6xl xl:text-6xl font-normal leading-[1.04] tracking-tight text-obsidian-900">
+            Calm skin. <br class="hidden sm:inline" />
+            <span class="italic font-normal text-obsidian-800">Intentional</span> radiance.
+          </h1>
+          <p class="max-w-xl mx-auto lg:mx-0 text-sm sm:text-base text-obsidian-600 leading-relaxed font-light">
+            A serene aesthetic sanctuary pairing clinical-grade skin therapy with restorative calm, featuring tailored treatments and Glymed Canada home-care rituals.
+          </p>
+
+          <!-- Centered / Prominent Booking & Service Buttons -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a
+              id="homeBookBtn"
+              href="https://squareup.com/appointments"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-obsidian-900 hover:bg-obsidian-800 text-white text-xs sm:text-sm uppercase tracking-[0.18em] font-medium shadow-md transition-all duration-200"
+            >
+              <span>Book an Appointment</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <button
+              id="homeServicesBtn"
+              type="button"
+              data-nav-target="treatments"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-blush-100 text-obsidian-900 border border-blush-300 text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition-all duration-200"
+            >
+              <span>Explore Services</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Editorial Visual Frame (Soft Blush & Botanical Aesthetic) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm sm:max-w-md rounded-3xl overflow-hidden bg-blush-100 border border-blush-200 shadow-lg p-4 sm:p-5">
+            <div class="aspect-[4/4.3] w-full rounded-2xl overflow-hidden bg-blush-200/70 relative flex items-center justify-center">
+              <!-- Inline bespoke botanical/aesthetic illustration with responsive fallback -->
+              <svg
+                viewBox="0 0 400 440"
+                class="w-full h-full object-cover"
+                role="img"
+                aria-label="Minimalist botanical skincare aesthetic composition in neutral blush and charcoal"
+              >
+                <defs>
+                  <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FDF8F7" />
+                    <stop offset="55%" stop-color="#F4E3E0" />
+                    <stop offset="100%" stop-color="#E7C9C4" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="440" fill="url(#bgGrad)" />
+                <circle cx="200" cy="210" r="126" fill="none" stroke="#161515" stroke-opacity="0.14" stroke-width="1" />
+                <circle cx="200" cy="210" r="108" fill="#FFFFFF" fill-opacity="0.52" />
+                <!-- Minimalist sculpted vessel & botanical stem -->
+                <path
+                  d="M165 295 C165 255, 182 235, 182 205 L218 205 C218 235, 235 255, 235 295 C235 312, 220 322, 200 322 C180 322, 165 312, 165 295 Z"
+                  fill="#161515"
+                  fill-opacity="0.88"
+                />
+                <rect x="186" y="186" width="28" height="19" rx="4" fill="#161515" fill-opacity="0.88" />
+                <path
+                  d="M200 186 C196 145, 212 115, 236 92"
+                  fill="none"
+                  stroke="#161515"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <ellipse cx="212" cy="138" rx="14" ry="6" transform="rotate(-32 212 138)" fill="#C8958E" fill-opacity="0.7" />
+                <ellipse cx="225" cy="112" rx="13" ry="5.5" transform="rotate(-42 225 112)" fill="#C8958E" fill-opacity="0.85" />
+                <ellipse cx="195" cy="156" rx="12" ry="5" transform="rotate(24 195 156)" fill="#FFFFFF" fill-opacity="0.9" />
+                <text
+                  x="200"
+                  y="366"
+                  text-anchor="middle"
+                  fill="#161515"
+                  font-family="Cormorant Garamond, Georgia, serif"
+                  font-size="22"
+                  letter-spacing="2"
+                >
+                  CAPRI AESTHETICS
+                </text>
+                <text
+                  x="200"
+                  y="388"
+                  text-anchor="middle"
+                  fill="#575252"
+                  font-family="Inter, sans-serif"
+                  font-size="9"
+                  letter-spacing="3.5"
+                >
+                  GLYMED CANADA PARTNER
+                </text>
+              </svg>
+            </div>
+            <div class="pt-3.5 px-1 flex items-center justify-between text-xs text-obsidian-600">
+              <span class="uppercase tracking-[0.18em] text-[10px]">Bespoke Facial Rituals</span>
+              <button
+                type="button"
+                data-nav-target="shop"
+                class="underline underline-offset-4 hover:text-obsidian-900 font-medium transition-colors"
+              >
+                Glymed Retail
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- COMPACT SINGLE-LINE BOTTOM BAR ON HOMEPAGE (No extra vertical scroll) -->
+    <footer id="homeFooter" class="relative z-10 w-full px-5 sm:px-8 py-3.5 border-t border-blush-200/80 bg-alabaster/90">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-obsidian-600">
+        <span>&copy; <span id="currentYear">2026</span> Capri Aesthetics. All rights reserved.</span>
+        <div class="flex items-center gap-4">
+          <button type="button" data-nav-target="booking-policy" class="hover:text-obsidian-900 transition-colors">
+            Deposit Policy
+          </button>
+          <button type="button" data-nav-target="pre-post-care" class="hover:text-obsidian-900 transition-colors">
+            Treatment Care
+          </button>
+          <button type="button" data-nav-target="contact-us" class="hover:text-obsidian-900 transition-colors">
+            Contact
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- FULL-SCREEN SECTION OVERLAY VIEW (For viewing any selected tab cleanly without scrolling the homepage) -->
+    <section
+      id="sectionView"
+      aria-live="polite"
+      class="hidden fixed inset-0 z-40 bg-alabaster overflow-y-auto panel-scroll"
+    >
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-6 sm:py-10 min-h-screen flex flex-col justify-between">
+        <div>
+          <!-- Top Bar inside Section View -->
+          <div class="flex items-center justify-between pb-6 border-b border-blush-200">
+            <button
+              id="backToHomeBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-blush-100 border border-blush-200 text-xs uppercase tracking-[0.18em] text-obsidian-900 transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Home</span>
+            </button>
+
+            <span class="font-editorial text-xl tracking-[0.22em] uppercase text-obsidian-900">
+              Capri Aesthetics
+            </span>
+
+            <a
+              href="https://squareup.com/appointments"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-obsidian-900 hover:bg-obsidian-800 text-white text-xs uppercase tracking-[0.16em] transition-colors"
+            >
+              <span>Book Now</span>
+            </a>
+          </div>
+
+          <!-- Quick Tab Switcher Strip -->
+          <div class="py-4 flex items-center gap-2 overflow-x-auto border-b border-blush-100 text-xs">
+            <button type="button" data-nav-target="our-story" class="quick-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors">Our Story</button>
+            <button type="button" data-nav-target="meet-owner" class="quick-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors">Meet the Owner</button>
+            <button type="button" data-nav-target="contact-us" class="quick-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors">Contact Us</button>
+            <button type="button" data-nav-target="treatments" class="quick-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors">Treatments</button>
+            <button type="button" data-nav-target="promotions" class="quick-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors">Promotions</button>
+            <button type="button" data-nav-target="before-after" class="quick-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors">Before &amp; After</button>
+            <button type="button" data-nav-target="pre-post-care" class="quick-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors">Pre- &amp; Post-Care</button>
+            <button type="button" data-nav-target="booking-policy" class="quick-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors">Booking &amp; Deposit Policy</button>
+            <button type="button" data-nav-target="shop" class="quick-tab px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors">Shop (Glymed)</button>
+          </div>
+
+          <!-- Dynamic Content Mount Container -->
+          <div id="sectionContent" class="py-8 sm:py-10 animate-fade-up"></div>
+        </div>
+
+        <div class="pt-6 border-t border-blush-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-obsidian-600">
+          <span>Capri Aesthetics &bull; Thoughtful Skin Care &amp; Wellbeing</span>
+          <button
+            type="button"
+            id="bottomReturnHomeBtn"
+            class="underline underline-offset-4 hover:text-obsidian-900"
+          >
+            Return to Non-Scrolling Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Non-blocking toast notification for interactive actions (e.g., copying address or Square link setup) -->
+    <div
+      id="toastBanner"
+      role="status"
+      aria-live="polite"
+      class="hidden fixed bottom-6 right-6 z-50 max-w-sm rounded-2xl bg-obsidian-900 text-white px-5 py-3.5 shadow-xl text-xs sm:text-sm flex items-center justify-between gap-4"
+    >
+      <span id="toastMessage"></span>
+      <button id="toastCloseBtn" type="button" class="text-blush-200 hover:text-white text-xs uppercase tracking-wider">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Configure Silvana's Square Booking & Glymed Canada URLs in one central place
+      const CONFIG = {
+        squareBookingUrl: 'https://squareup.com/appointments',
+        glymedCanadaUrl: 'https://glymedplus.ca',
+        businessName: 'Capri Aesthetics',
+        ownerName: 'Silvana',
+        logoPageUrl: 'https://ibb.co/Wp24JbpR',
+        ownerProfilePageUrl: 'https://ibb.co/ks8VPtFM',
+        location: 'Suite 204, 180 Main Street, Brampton, ON',
+        phone: '(905) 555-0194',
+        email: 'hello@capriaesthetics.ca',
+        hours: 'Tue–Fri: 9:30 AM – 6:30 PM | Sat: 9:00 AM – 4:00 PM | Sun–Mon: Closed'
+      };
+
+      // Set current year safely
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Apply configured Square booking URL to booking links
+      ['headerSquareLink', 'homeBookBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('href', CONFIG.squareBookingUrl);
+      });
+
+      // DOM References
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      const navDropdownMenu = document.getElementById('navDropdownMenu');
+      const aboutSubmenuBtn = document.getElementById('aboutSubmenuBtn');
+      const aboutSubmenuList = document.getElementById('aboutSubmenuList');
+      const aboutChevron = document.getElementById('aboutChevron');
+      const sectionView = document.getElementById('sectionView');
+      const sectionContent = document.getElementById('sectionContent');
+      const backToHomeBtn = document.getElementById('backToHomeBtn');
+      const bottomReturnHomeBtn = document.getElementById('bottomReturnHomeBtn');
+      const brandLogoBtn = document.getElementById('brandLogoBtn');
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+      const toastCloseBtn = document.getElementById('toastCloseBtn');
+
+      // Show non-blocking status toast (never uses alert())
+      function showToast(message) {
+        if (!toastBanner || !toastMessage) return;
+        toastMessage.textContent = message;
+        toastBanner.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+        }, 4200);
+      }
+
+      if (toastCloseBtn) {
+        toastCloseBtn.addEventListener('click', () => toastBanner.classList.add('hidden'));
+      }
+
+      // Dropdown menu open/close helpers
+      function setDropdownOpen(isOpen) {
+        if (!menuToggleBtn || !navDropdownMenu) return;
+        menuToggleBtn.setAttribute('aria-expanded', String(isOpen));
+        navDropdownMenu.classList.toggle('hidden', !isOpen);
+      }
+
+      if (menuToggleBtn) {
+        menuToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = menuToggleBtn.getAttribute('aria-expanded') === 'true';
+          setDropdownOpen(!expanded);
+        });
+      }
+
+      // Accordion toggle inside About Us submenu
+      if (aboutSubmenuBtn && aboutSubmenuList && aboutChevron) {
+        aboutSubmenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isExpanded = aboutSubmenuBtn.getAttribute('aria-expanded') === 'true';
+          aboutSubmenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+          aboutSubmenuList.classList.toggle('hidden', isExpanded);
+          aboutChevron.classList.toggle('rotate-180', !isExpanded);
+        });
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (
+          navDropdownMenu &&
+          menuToggleBtn &&
+          !navDropdownMenu.contains(e.target) &&
+          !menuToggleBtn.contains(e.target)
+        ) {
+          setDropdownOpen(false);
+        }
+      });
+
+      // Escape key closes dropdown or returns to Home view
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+      <!-- Centered Brand Logo -->
+      <div class="flex-1 flex justify-center">
+        <button
+          id="brandLogoBtn"
+          type="button"
+          class="text-center group focus:outline-none rounded-lg px-2 py-1 flex flex-col items-center"
+          aria-label="Capri Aesthetics Home"
+        >
+          <span class="inline-flex items-center gap-2">
+            <img
+              src="https://ibb.co/Wp24JbpR"
+              alt="Capri Aesthetics Logo"
+              class="h-7 sm:h-8 w-auto max-w-[140px] object-contain rounded-sm"
+              onerror="this.style.display='none';"
+            />
+            <span class="font-editorial text-2xl sm:text-3xl tracking-[0.22em] uppercase text-obsidian-900 font-medium">
+              Capri
+            </span>
+          </span>
+          <span class="block text-[10px] sm:text-[11px] tracking-[0.38em] uppercase text-obsidian-600 -mt-0.5">
+            Aesthetics
+          </span>
+        </button>
+      </div>
+              <div class="lg:col-span-5 rounded-2xl bg-blush-100/80 border border-blush-200 p-6 space-y-4">
+                <h3 class="font-editorial text-2xl text-obsidian-900">Our Three Pillars</h3>
+                <ul class="space-y-3 text-sm text-obsidian-800">
+                  <li class="flex gap-3">
+                    <span class="font-medium text-obsidian-900">01.</span>
+                    <span><strong>Barrier-First Care:</strong> Respecting the skin's natural lipid mantle for luminous, comfortable results.</span>
+                  </li>
+            <div class="flex items-center gap-2.5">
+              <img
+                src="https://ibb.co/Wp24JbpR"
+                alt="Capri Aesthetics Logo"
+                class="h-6 w-auto max-w-[110px] object-contain"
+                onerror="this.style.display='none';"
+              />
+              <span class="font-editorial text-xl tracking-[0.22em] uppercase text-obsidian-900">
+                Capri Aesthetics
+              </span>
+            </div>
+            </div>
+          `
+        },
+        'meet-owner': {
+          title: 'Meet the Owner',
+          eyebrow: 'About Us • Founder & Lead Esthetician',
+          html: `
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div class="md:col-span-4">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-blush-200/70 border border-blush-200 shadow-sm relative flex flex-col items-center justify-center p-4 text-center">
+                  <img
+                    src="https://ibb.co/ks8VPtFM"
+                    alt="${CONFIG.ownerName}, Founder of Capri Aesthetics"
+                    class="w-full h-full object-cover rounded-xl"
+                    onerror="this.classList.add('hidden'); document.getElementById('ownerFallbackBadge')?.classList.remove('hidden');"
+                  />
+                  <div id="ownerFallbackBadge" class="hidden flex flex-col items-center justify-center p-4">
+                    <span class="font-editorial italic text-5xl text-obsidian-900">${CONFIG.ownerName}</span>
+                    <span class="mt-2 text-[11px] uppercase tracking-[0.24em] text-obsidian-600">Founder, Capri Aesthetics</span>
+                  </div>
+                </div>
+                <p class="mt-2.5 text-center text-[11px] uppercase tracking-[0.2em] text-obsidian-600">
+                  ${CONFIG.ownerName} &bull; Founder, Capri Aesthetics
+                </p>
+              </div>
+              <div class="md:col-span-8 space-y-4">
+                <h2 class="font-editorial text-3xl sm:text-4xl text-obsidian-900">A Personal Note from ${CONFIG.ownerName}</h2>
+                <p class="text-obsidian-800 leading-relaxed">
+                  Welcome to Capri Aesthetics. Skincare has always been more than a service to me—it is a craft centered on care, precision, and helping people feel at ease in their own skin.
+                </p>
+                <p class="text-obsidian-600 leading-relaxed">
+                  I personally use Glymed Canada formulations both in my own daily routine and inside the treatment room because I trust their performance and skin compatibility. Whether you are visiting for a restorative facial, targeted skin correction, or clear guidance on what to put on your skin at home, you will always receive honest, attentive care.
+                </p>
+                <div class="pt-2">
+                  <a href="${CONFIG.squareBookingUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-obsidian-900 text-white text-xs uppercase tracking-[0.18em] hover:bg-obsidian-800 transition-colors">
+                    Book a Consultation with ${CONFIG.ownerName}
+                  </a>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        'contact-us': {
+          title: 'Contact Us',
+          eyebrow: 'About Us • Location & Hours',
+          html: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-6 space-y-5">
+                <h2 class="font-editorial text-3xl sm:text-4xl text-obsidian-900">Visit Capri Aesthetics</h2>
+                <p class="text-obsidian-600 text-sm leading-relaxed">
+                  Have a question before booking or need guidance on post-treatment care? Reach out directly or reserve your appointment online through Square.
+                </p>
+                <div class="space-y-4 rounded-2xl bg-white border border-blush-200 p-6 text-sm">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-obsidian-400">Studio Address</p>
+                    <p class="text-obsidian-900 font-medium mt-0.5">${CONFIG.location}</p>
+                  </div>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-obsidian-400">Phone</p>
+                    <p class="text-obsidian-900 font-medium mt-0.5">${CONFIG.phone}</p>
+                  </div>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-obsidian-400">Email</p>
+                    <p class="text-obsidian-900 font-medium mt-0.5">${CONFIG.email}</p>
+                  </div>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-obsidian-400">Hours</p>
+                    <p class="text-obsidian-800 mt-0.5">${CONFIG.hours}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="lg:col-span-6 rounded-2xl bg-white border border-blush-200 p-6">
+                <h3 class="font-editorial text-2xl text-obsidian-900 mb-4">Send a Quick Inquiry</h3>
+                <form id="contactInquiryForm" class="space-y-4 text-sm">
+                  <div>
+                    <label for="clientName" class="block text-xs uppercase tracking-[0.14em] text-obsidian-600 mb-1">Full Name</label>
+                    <input id="clientName" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 focus:outline-none focus:border-obsidian-900" />
+                  </div>
+                  <div>
+                    <label for="clientEmail" class="block text-xs uppercase tracking-[0.14em] text-obsidian-600 mb-1">Email Address</label>
+                    <input id="clientEmail" type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 focus:outline-none focus:border-obsidian-900" />
+                  </div>
+                  <div>
+                    <label for="clientMessage" class="block text-xs uppercase tracking-[0.14em] text-obsidian-600 mb-1">Message</label>
+                    <textarea id="clientMessage" rows="3" required placeholder="How can we help with your skin or booking?" class="w-full px-4 py-2.5 rounded-xl bg-blush-50/60 border border-blush-200 focus:outline-none focus:border-obsidian-900"></textarea>
+                  </div>
+                  <button type="submit" class="w-full py-3 rounded-full bg-obsidian-900 hover:bg-obsidian-800 text-white text-xs uppercase tracking-[0.18em] font-medium transition-colors">
+                    Send Inquiry
+                  </button>
+                </form>
+              </div>
+            </div>
+          `
+        },
+        'treatments': {
+          title: 'Treatments',
+          eyebrow: 'Curated Services • Skin & Wellbeing',
+          html: `
+            <div class="space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <h2 class="font-editorial text-3xl sm:text-4xl text-obsidian-900">Signature Aesthetic Treatments</h2>
+                  <p class="text-sm text-obsidian-600 mt-1">All treatments are customized upon consultation and booked via Square.</p>
+                </div>
+                <a href="${CONFIG.squareBookingUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-obsidian-900 text-white text-xs uppercase tracking-[0.16em] hover:bg-obsidian-800">
+                  View Live Availability on Square
+                </a>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <article class="rounded-2xl bg-white border border-blush-200 p-6 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-obsidian-400">
+                      <span>60 Mins</span>
+                      <span>$135 CAD</span>
+                    </div>
+                    <h3 class="font-editorial text-2xl text-obsidian-900 mt-1">Capri Signature Glow Facial</h3>
+                    <p class="text-sm text-obsidian-600 mt-2 leading-relaxed">Gentle enzymatic renewal, soothing lymphatic massage, and deep hydration tailored to restore clarity and softness.</p>
+                  </div>
+                  <a href="${CONFIG.squareBookingUrl}" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.18em] font-medium text-obsidian-900 underline underline-offset-4">Book This Treatment</a>
+                </article>
+                <article class="rounded-2xl bg-white border border-blush-200 p-6 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-obsidian-400">
+                      <span>75 Mins</span>
+                      <span>$165 CAD</span>
+                    </div>
+                    <h3 class="font-editorial text-2xl text-obsidian-900 mt-1">Barrier Calm &amp; Recovery Ritual</h3>
+                    <p class="text-sm text-obsidian-600 mt-2 leading-relaxed">Designed for sensitive, sensitized, or redness-prone skin using lipid-rich compresses and calming Glymed actives.</p>
+                  </div>
+                  <a href="${CONFIG.squareBookingUrl}" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.18em] font-medium text-obsidian-900 underline underline-offset-4">Book This Treatment</a>
+                </article>
+                <article class="rounded-2xl bg-white border border-blush-200 p-6 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-obsidian-400">
+                      <span>60 Mins</span>
+                      <span>$155 CAD</span>
+                    </div>
+                    <h3 class="font-editorial text-2xl text-obsidian-900 mt-1">Clarifying &amp; Refine Skin Therapy</h3>
+                    <p class="text-sm text-obsidian-600 mt-2 leading-relaxed">Targeted congestion care, precision extractions, and balancing masks to refine texture without stripping moisture.</p>
+                  </div>
+                  <a href="${CONFIG.squareBookingUrl}" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.18em] font-medium text-obsidian-900 underline underline-offset-4">Book This Treatment</a>
+                </article>
+                <article class="rounded-2xl bg-white border border-blush-200 p-6 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-obsidian-400">
+                      <span>45 Mins</span>
+                      <span>$95 CAD</span>
+                    </div>
+                    <h3 class="font-editorial text-2xl text-obsidian-900 mt-1">Sculpt &amp; De-Stress Facial</h3>
+                    <p class="text-sm text-obsidian-600 mt-2 leading-relaxed">Focused facial, neck, and shoulder tension release with gentle contouring massage for a refreshed, lifted appearance.</p>
+                  </div>
+                  <a href="${CONFIG.squareBookingUrl}" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-[0.18em] font-medium text-obsidian-900 underline underline-offset-4">Book This Treatment</a>
+                </article>
+              </div>
+            </div>
+          `
+        },
+        'promotions': {
+          title: 'Promotions',
+          eyebrow: 'Seasonal Offerings & Bundles',
+          html: `
+            <div class="space-y-6">
+              <h2 class="font-editorial text-3xl sm:text-4xl text-obsidian-900">Current Seasonal Promotions</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="rounded-2xl bg-blush-100 border border-blush-200 p-6 space-y-3">
+                  <span class="inline-block text-[10px] uppercase tracking-[0.22em] px-3 py-1 rounded-full bg-white text-obsidian-900">New Client Welcome</span>
+                  <h3 class="font-editorial text-2xl text-obsidian-900">First-Visit Facial + Skin Consultation</h3>
+                  <p class="text-sm text-obsidian-800 leading-relaxed">Enjoy $20 off your inaugural facial treatment plus a personalized Glymed Canada home-care roadmap.</p>
+                  <a href="${CONFIG.squareBookingUrl}" target="_blank" rel="noopener noreferrer" class="inline-block pt-1 text-xs uppercase tracking-[0.18em] font-medium underline underline-offset-4">Claim via Square Booking</a>
+                </div>
+                <div class="rounded-2xl bg-white border border-blush-200 p-6 space-y-3">
+                  <span class="inline-block text-[10px] uppercase tracking-[0.22em] px-3 py-1 rounded-full bg-blush-100 text-obsidian-900">Series Package</span>
+                  <h3 class="font-editorial text-2xl text-obsidian-900">Series of 3 Glow Treatments</h3>
+                  <p class="text-sm text-obsidian-600 leading-relaxed">Commit to consistent skin renewal and save 15% when booking a three-session treatment series.</p>
+                  <a href="${CONFIG.squareBookingUrl}" target="_blank" rel="noopener noreferrer" class="inline-block pt-1 text-xs uppercase tracking-[0.18em] font-medium underline underline-offset-4">Book Series on Square</a>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        'before-after': {
+          title: 'Before & After',
+          eyebrow: 'Client Progress & Real Results',
+          html: `
+            <div class="space-y-6">
+              <div>
+                <h2 class="font-editorial text-3xl sm:text-4xl text-obsidian-900">Progressive Skin Results</h2>
+                <p class="text-sm text-obsidian-600 mt-1">Individual results vary based on skin history, consistency, and home care.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="rounded-2xl bg-white border border-blush-200 p-5 space-y-3">
+                  <div class="h-40 rounded-xl bg-blush-100 flex items-center justify-center text-xs uppercase tracking-[0.2em] text-obsidian-600">Case Study 01 • Hydration</div>
+                  <h3 class="font-editorial text-xl text-obsidian-900">Dehydrated &amp; Dull Skin</h3>
+                  <p class="text-xs text-obsidian-600 leading-relaxed">After 3 monthly Signature Glow Facials and daily barrier support, skin appears noticeably plumper and more even-toned.</p>
+                </div>
+                <div class="rounded-2xl bg-white border border-blush-200 p-5 space-y-3">
+                  <div class="h-40 rounded-xl bg-blush-100 flex items-center justify-center text-xs uppercase tracking-[0.2em] text-obsidian-600">Case Study 02 • Redness</div>
+                  <h3 class="font-editorial text-xl text-obsidian-900">Sensitized Barrier</h3>
+                  <p class="text-xs text-obsidian-600 leading-relaxed">Transitioning to gentle enzymatic care and soothing Glymed essentials reduced visible flushing and tightness.</p>
+                </div>
+                <div class="rounded-2xl bg-white border border-blush-200 p-5 space-y-3">
+                  <div class="h-40 rounded-xl bg-blush-100 flex items-center justify-center text-xs uppercase tracking-[0.2em] text-obsidian-600">Case Study 03 • Clarity</div>
+                  <h3 class="font-editorial text-xl text-obsidian-900">Congested Texture</h3>
+                  <p class="text-xs text-obsidian-600 leading-relaxed">Consistent clarifying treatments paired with guided evening cleansing improved pore refinement and overall smoothness.</p>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        'pre-post-care': {
+          title: 'Pre- & Post-Treatment Care',
+          eyebrow: 'Preparation & Aftercare Guidelines',
+          html: `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="rounded-2xl bg-white border border-blush-200 p-6 space-y-4">
+                <h2 class="font-editorial text-2xl sm:text-3xl text-obsidian-900">Before Your Appointment</h2>
+                <ul class="space-y-2.5 text-sm text-obsidian-800 list-disc pl-5">
+                  <li>Pause strong exfoliating acids, retinoids, or prescription topicals 48–72 hours prior unless advised otherwise.</li>
+                  <li>Avoid prolonged sun exposure, tanning beds, or waxing on the treatment area for 48 hours beforehand.</li>
+                  <li>Arrive with clean skin when possible and let ${CONFIG.ownerName} know of any new medications or sensitivities.</li>
+                </ul>
+              </div>
+              <div class="rounded-2xl bg-blush-100/80 border border-blush-200 p-6 space-y-4">
+                <h2 class="font-editorial text-2xl sm:text-3xl text-obsidian-900">After Your Appointment</h2>
+                <ul class="space-y-2.5 text-sm text-obsidian-800 list-disc pl-5">
+                  <li>Avoid hot saunas, steam rooms, heavy sweating, and direct sun for 24–48 hours post-treatment.</li>
+                  <li>Wear broad-spectrum SPF daily and keep your routine gentle with recommended hydrating products.</li>
+                  <li>Hold off on picking or introducing unapproved active products while your skin settles.</li>
+                </ul>
+              </div>
+            </div>
+          `
+        },
+        'booking-policy': {
+          title: 'Booking & Deposit Policy',
+          eyebrow: 'Appointments, Deposits & Rescheduling',
+          html: `
+            <div class="rounded-2xl bg-white border border-blush-200 p-6 sm:p-8 space-y-5">
+              <h2 class="font-editorial text-3xl sm:text-4xl text-obsidian-900">Booking &amp; Deposit Policy</h2>
+              <p class="text-sm text-obsidian-600 leading-relaxed">
+                To respect dedicated treatment time and maintain a calm schedule for every client, appointments are managed through Square with clear deposit guidelines:
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-sm">
+                <div class="p-4 rounded-xl bg-blush-50 border border-blush-200">
+                  <h3 class="font-medium text-obsidian-900">Deposits</h3>
+                  <p class="text-obsidian-600 mt-1 text-xs leading-relaxed">A booking deposit may be required at checkout on Square and is applied directly toward your service total.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-blush-50 border border-blush-200">
+                  <h3 class="font-medium text-obsidian-900">24-Hour Notice</h3>
+                  <p class="text-obsidian-600 mt-1 text-xs leading-relaxed">Please reschedule or cancel at least 24 hours in advance so your appointment window can be offered to another guest.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-blush-50 border border-blush-200">
+                  <h3 class="font-medium text-obsidian-900">Late Arrivals</h3>
+                  <p class="text-obsidian-600 mt-1 text-xs leading-relaxed">Arriving more than 10–15 minutes late may shorten treatment time to stay on schedule for following clients.</p>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        'shop': {
+          title: 'Shop — Glymed Canada',
+          eyebrow: 'Recommended Home Care • Glymed Canada Partner',
+          html: `
+            <div class="space-y-6">
+              <div class="rounded-2xl bg-blush-100 border border-blush-200 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1.5 max-w-2xl">
+                  <span class="text-[10px] uppercase tracking-[0.24em] text-obsidian-600 font-medium">Partner Recommendation</span>
+                  <h2 class="font-editorial text-3xl text-obsidian-900">Glymed Canada Curated Essentials</h2>
+                  <p class="text-sm text-obsidian-800 leading-relaxed">
+                    Featuring a focused selection of ${CONFIG.ownerName}'s go-to Glymed Canada staples right here—without overwhelming your storefront—alongside a direct link to explore the full Glymed Canada catalog.
+                  </p>
+                </div>
+                <a
+                  href="${CONFIG.glymedCanadaUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-obsidian-900 hover:bg-obsidian-800 text-white text-xs uppercase tracking-[0.18em] font-medium transition-colors"
+                >
+                  <span>Visit Full Glymed Website</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="rounded-2xl bg-white border border-blush-200 p-5 space-y-2">
+                  <span class="text-[10px] uppercase tracking-[0.2em] text-blush-400 font-medium">Daily Cleanse</span>
+                  <h3 class="font-editorial text-xl text-obsidian-900">Gentle Hydrating Cleanser</h3>
+                  <p class="text-xs text-obsidian-600 leading-relaxed">Lifts impurities while keeping skin soft, balanced, and comfortable morning and night.</p>
+                </div>
+                <div class="rounded-2xl bg-white border border-blush-200 p-5 space-y-2">
+                  <span class="text-[10px] uppercase tracking-[0.2em] text-blush-400 font-medium">Barrier Nourishment</span>
+                  <h3 class="font-editorial text-xl text-obsidian-900">Restorative Skin Cream</h3>
+                  <p class="text-xs text-obsidian-600 leading-relaxed">Supports skin comfort and moisture retention, ideal after treatments or during drier seasons.</p>
+                </div>
+                <div class="rounded-2xl bg-white border border-blush-200 p-5 space-y-2">
+                  <span class="text-[10px] uppercase tracking-[0.2em] text-blush-400 font-medium">Daily Protection</span>
+                  <h3 class="font-editorial text-xl text-obsidian-900">Broad-Spectrum Daily Defense</h3>
+                  <p class="text-xs text-obsidian-600 leading-relaxed">Essential daytime protection to preserve treatment results and guard against environmental stress.</p>
+                </div>
+              </div>
+            </div>
+          `
+        }
+      };
+
+      // Highlight active quick tab in section view
+      function updateQuickTabs(targetKey) {
+        document.querySelectorAll('.quick-tab').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-nav-target') === targetKey;
+          btn.classList.toggle('bg-obsidian-900', isMatch);
+          btn.classList.toggle('text-white', isMatch);
+          btn.classList.toggle('bg-blush-100', !isMatch);
+          btn.classList.toggle('text-obsidian-800', !isMatch);
+        });
+      }
+
+      // Open a section view smoothly
+      function openSectionView(targetKey) {
+        const section = SECTIONS[targetKey];
+        if (!section || !sectionView || !sectionContent) return;
+
+        setDropdownOpen(false);
+        updateQuickTabs(targetKey);
+        sectionContent.innerHTML = `
+          <div class="space-y-3 mb-6">
+            <p class="text-[11px] uppercase tracking-[0.26em] text-obsidian-400">${section.eyebrow}</p>
+          </div>
+          ${section.html}
+        `;
+        sectionView.classList.remove('hidden');
+        sectionView.scrollTop = 0;
+
+        // Bind inquiry form handler if Contact Us was rendered
+        const form = document.getElementById('contactInquiryForm');
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            form.reset();
+            showToast(`Thank you! Your inquiry has been noted for ${CONFIG.businessName}.`);
+          });
+        }
+      }
+
+      // Close section view to return to non-scrolling homepage
+      function closeSectionView() {
+        if (!sectionView) return;
+        sectionView.classList.add('hidden');
+      }
+
+      // Attach click handlers to all navigation triggers
+      document.querySelectorAll('[data-nav-target]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = el.getAttribute('data-nav-target');
+          openSectionView(target);
+        });
+      });
+
+      if (backToHomeBtn) backToHomeBtn.addEventListener('click', closeSectionView);
+      if (bottomReturnHomeBtn) bottomReturnHomeBtn.addEventListener('click', closeSectionView);
+      if (brandLogoBtn) brandLogoBtn.addEventListener('click', closeSectionView);
+    })();
+  </script>
+</body>
+</html>
