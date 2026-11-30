@@ -514,6 +514,7 @@
         ownerName: 'Silvana',
         logoPageUrl: 'https://ibb.co/Wp24JbpR',
         ownerProfilePageUrl: 'https://ibb.co/ks8VPtFM',
+        ownerProfileImageUrl: 'https://i.ibb.co/Tx8DNs5r/Sylvana-Picture.jpg',
         location: 'Suite 204, 180 Main Street, Brampton, ON',
         phone: '(905) 555-0194',
         email: 'hello@capriaesthetics.ca',
@@ -648,12 +649,12 @@
           html: `
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div class="md:col-span-4">
-                <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-blush-200/70 border border-blush-200 shadow-sm relative flex flex-col items-center justify-center p-3 text-center">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-blush-200/70 border border-blush-200 shadow-sm relative flex flex-col items-center justify-center p-2 text-center">
                   <img
                     id="ownerProfileImg"
-                    src="https://ibb.co/ks8VPtFM"
+                    src="${CONFIG.ownerProfileImageUrl}"
                     alt="${CONFIG.ownerName}, Founder of Capri Aesthetics"
-                    class="w-full h-full object-cover rounded-xl"
+                    class="w-full h-full object-cover object-top rounded-xl"
                     onerror="this.classList.add('hidden'); document.getElementById('ownerFallbackBadge')?.classList.remove('hidden');"
                   />
                   <div id="ownerFallbackBadge" class="hidden flex flex-col items-center justify-center p-4 space-y-2">
