@@ -266,10 +266,16 @@
           rel="noopener noreferrer"
           class="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-obsidian-800 hover:text-obsidian-900 border-b border-obsidian-900/30 hover:border-obsidian-900 pb-1 transition-colors"
         >
-          <span>Square Booking</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
-          </svg>
+          <button
+            type="button"
+            tabindex="-1"
+            class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-inherit bg-transparent border-0 p-0 cursor-pointer pointer-events-none"
+          >
+            <span>Square Booking</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+            </svg>
+          </button>
         </a>
       </div>
     </header>
@@ -299,10 +305,16 @@
               rel="noopener noreferrer"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-obsidian-900 hover:bg-obsidian-800 text-white text-xs sm:text-sm uppercase tracking-[0.18em] font-medium shadow-md transition-all duration-200"
             >
-              <span>Book an Appointment</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
+              <button
+                type="button"
+                tabindex="-1"
+                class="inline-flex items-center justify-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.18em] font-medium text-inherit bg-transparent border-0 p-0 cursor-pointer pointer-events-none"
+              >
+                <span>Book an Appointment</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
             </a>
 
             <button
@@ -589,30 +601,27 @@
       // Escape key closes dropdown or returns to Home view
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-      <!-- Centered Brand Logo -->
-      <div class="flex-1 flex justify-center">
-        <button
-          id="brandLogoBtn"
-          type="button"
-          class="text-center group focus:outline-none rounded-lg px-2 py-1 flex flex-col items-center"
-          aria-label="Capri Aesthetics Home"
-        >
-          <span class="inline-flex items-center gap-2">
-            <img
-              src="https://ibb.co/Wp24JbpR"
-              alt="Capri Aesthetics Logo"
-              class="h-7 sm:h-8 w-auto max-w-[140px] object-contain rounded-sm"
-              onerror="this.style.display='none';"
-            />
-            <span class="font-editorial text-2xl sm:text-3xl tracking-[0.22em] uppercase text-obsidian-900 font-medium">
-              Capri
-            </span>
-          </span>
-          <span class="block text-[10px] sm:text-[11px] tracking-[0.38em] uppercase text-obsidian-600 -mt-0.5">
-            Aesthetics
-          </span>
-        </button>
-      </div>
+          setDropdownOpen(false);
+          closeSectionView();
+        }
+      });
+
+      // Content definitions for every requested section and About Us sub-item
+      const SECTIONS = {
+        'our-story': {
+          title: 'Our Story',
+          eyebrow: 'About Us • Vision & Approach',
+          html: `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-7 space-y-4">
+                <h2 class="font-editorial text-3xl sm:text-4xl text-obsidian-900">A Calm, Intentional Approach to Skin &amp; Wellbeing</h2>
+                <p class="text-obsidian-800 leading-relaxed">
+                  Capri Aesthetics was created around a simple belief: effective skincare should never feel rushed, clinical, or overwhelming. Every appointment is an invitation to slow down while supporting healthy, resilient skin over time.
+                </p>
+                <p class="text-obsidian-600 leading-relaxed">
+                  Combining thoughtful skin assessment, soothing manual techniques, and trusted Glymed Canada formulations, we focus on long-term skin balance rather than quick fixes.
+                </p>
+              </div>
               <div class="lg:col-span-5 rounded-2xl bg-blush-100/80 border border-blush-200 p-6 space-y-4">
                 <h3 class="font-editorial text-2xl text-obsidian-900">Our Three Pillars</h3>
                 <ul class="space-y-3 text-sm text-obsidian-800">
@@ -620,17 +629,16 @@
                     <span class="font-medium text-obsidian-900">01.</span>
                     <span><strong>Barrier-First Care:</strong> Respecting the skin's natural lipid mantle for luminous, comfortable results.</span>
                   </li>
-            <div class="flex items-center gap-2.5">
-              <img
-                src="https://ibb.co/Wp24JbpR"
-                alt="Capri Aesthetics Logo"
-                class="h-6 w-auto max-w-[110px] object-contain"
-                onerror="this.style.display='none';"
-              />
-              <span class="font-editorial text-xl tracking-[0.22em] uppercase text-obsidian-900">
-                Capri Aesthetics
-              </span>
-            </div>
+                  <li class="flex gap-3">
+                    <span class="font-medium text-obsidian-900">02.</span>
+                    <span><strong>Tailored Precision:</strong> Every treatment adapts to your skin's current condition, season, and goals.</span>
+                  </li>
+                  <li class="flex gap-3">
+                    <span class="font-medium text-obsidian-900">03.</span>
+                    <span><strong>Restorative Calm:</strong> A peaceful, refined environment designed for true wellbeing.</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           `
         },
@@ -984,9 +992,11 @@
 
       // Attach click handlers to all navigation triggers
       document.querySelectorAll('[data-nav-target]').forEach((el) => {
-        el.addEventListener('click', () => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           const target = el.getAttribute('data-nav-target');
-          openSectionView(target);
+          if (target) openSectionView(target);
         });
       });
 
