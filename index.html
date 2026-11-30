@@ -649,26 +649,13 @@
           html: `
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div class="md:col-span-4">
-                <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-blush-200/70 border border-blush-200 shadow-sm relative flex flex-col items-center justify-center p-2 text-center">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-blush-200/70 border border-blush-200 shadow-sm relative">
                   <img
                     id="ownerProfileImg"
                     src="${CONFIG.ownerProfileImageUrl}"
                     alt="${CONFIG.ownerName}, Founder of Capri Aesthetics"
-                    class="w-full h-full object-cover object-top rounded-xl"
-                    onerror="this.classList.add('hidden'); document.getElementById('ownerFallbackBadge')?.classList.remove('hidden');"
+                    class="w-full h-full object-cover object-top"
                   />
-                  <div id="ownerFallbackBadge" class="hidden flex flex-col items-center justify-center p-4 space-y-2">
-                    <span class="font-editorial italic text-5xl text-obsidian-900">${CONFIG.ownerName}</span>
-                    <span class="text-[11px] uppercase tracking-[0.24em] text-obsidian-600">Founder, Capri Aesthetics</span>
-                    <a
-                      href="${CONFIG.ownerProfilePageUrl}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="mt-2 inline-block text-[11px] underline underline-offset-4 text-obsidian-800 hover:text-obsidian-900"
-                    >
-                      Open Photo Link
-                    </a>
-                  </div>
                 </div>
                 <p class="mt-2.5 text-center text-[11px] uppercase tracking-[0.2em] text-obsidian-600">
                   ${CONFIG.ownerName} &bull; Founder, Capri Aesthetics
